@@ -1,0 +1,81 @@
+@{
+    var currentPath = ViewData["CurrentPath"] as string ?? "/";
+    var navItems = new[]
+    {
+        new { Label = "مساعد الموظف", Icon = "message-square", Path = "/" },
+        new { Label = "قاعدة المعرفة", Icon = "book-open", Path = "/knowledge-base" },
+        new { Label = "الأسئلة غير المجابة", Icon = "help-circle", Path = "/unanswered" },
+        new { Label = "مراجعة الأجوبة", Icon = "check-square", Path = "/review-answers" },
+        new { Label = "سجل استخدام AI", Icon = "history", Path = "/ai-history" },
+        new { Label = "إدارة المصادر", Icon = "file-text", Path = "/sources" },
+        new { Label = "صلاحيات المعرفة", Icon = "shield-check", Path = "/permissions" },
+        new { Label = "إحصائيات الأسئلة", Icon = "bar-chart-3", Path = "/statistics" },
+        new { Label = "تنبيهات المعلومات", Icon = "bell", Path = "/notifications" },
+        new { Label = "نسخ و تاريخ التعديلات", Icon = "clock", Path = "/changelog" }
+    };
+}
+
+<!-- Overlay backdrop -->
+<div id="sidebarBackdrop" class="fixed inset-0 bg-black/40 z-40 transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+
+<!-- Slide-over Drawer -->
+<aside id="sidebarDrawer" class="fixed top-0 right-0 h-screen w-72 bg-white shadow-2xl z-50 transform transition-transform duration-300 ease-in-out flex flex-col h-full justify-between translate-x-full" dir="rtl">
+    <!-- Drawer Header & User Profile Info (Top Section) -->
+    <div class="relative p-5 border-b border-gray-100 flex-shrink-0 overflow-hidden bg-teal-50/40">
+        <!-- Background Image Container -->
+        <img src="~/images/cover-bg-sidebar.png" alt="User Cover" class="absolute inset-0 w-full h-full object-cover z-0 opacity-20" />
+
+        <!-- Close Button Header -->
+        <div class="relative z-10 flex items-center justify-between mb-4">
+            <button type="button" id="sidebarCloseBtn" class="p-1 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-white/80 transition-colors" aria-label="Close Sidebar">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="w-30 h-13 rounded-full p-0.5 flex items-center justify-center">
+                <img src="~/images/logo.png" alt="LUXIRA" class="w-full h-full rounded-full object-cover" />
+            </div>
+        </div>
+
+        <!-- User Profile Info Card -->
+        <div class="relative z-10 flex items-center gap-3">
+            <div class="text-right flex items-end gap-1">
+                <div class="w-12 h-12 rounded-full border-2 border-[#00a896] p-0.5 flex items-center justify-center bg-white shadow-sm overflow-hidden flex-shrink-0">
+                    <img src="~/images/person.png" alt="أحمد علي" class="w-full h-full rounded-full object-cover" />
+                </div>
+                <div>
+                    <div class="text-base font-bold text-gray-800">
+                        أحمد علي
+                    </div>
+                    <div class="text-xs font-medium text-[#00a896]">
+                        موظف مبيعات
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation List -->
+    <div class="p-3 space-y-1 overflow-y-auto flex-1 flex flex-col justify-start">
+        @foreach (var item in navItems)
+        {
+            var isActive = currentPath == item.Path;
+            <a href="@item.Path" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors @(isActive ? "bg-[#00a896] text-white shadow-sm" : "text-gray-700 hover:bg-gray-50")">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="@item.Icon" class="w-5 h-5 @(isActive ? "text-white" : "text-gray-500")"></i>
+                    <span>@item.Label</span>
+                </div>
+            </a>
+        }
+    </div>
+
+    <!-- Footer Settings & Logout -->
+    <div class="p-3 border-t border-gray-100 space-y-2 flex-shrink-0 mt-auto bg-white">
+        <a href="/settings" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-xl transition-colors">
+            <i data-lucide="settings" class="w-5 h-5 text-gray-500"></i>
+            <span>الإعدادات</span>
+        </a>
+        <button type="button" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50 rounded-xl transition-colors">
+            <i data-lucide="log-out" class="w-5 h-5 text-red-500"></i>
+            <span>تسجيل الخروج</span>
+        </button>
+    </div>
+</aside>

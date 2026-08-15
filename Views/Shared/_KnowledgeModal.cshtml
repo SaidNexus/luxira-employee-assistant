@@ -1,0 +1,216 @@
+<!-- Knowledge Model Modal Component -->
+<div id="knowledgeModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto hidden" dir="rtl">
+    <!-- Backdrop -->
+    <div id="knowledgeModalBackdrop" class="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Modal Card -->
+    <div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-[1050px] my-auto overflow-hidden border border-gray-100 transition-all text-right z-10">
+        <!-- Header -->
+        <div class="flex items-start flex-row-reverse justify-between px-8 pt-7 pb-4">
+            <button type="button" id="closeKnowledgeModalBtn" class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors" aria-label="Close">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex flex-col items-start text-right">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg border-2 border-[#00a896] text-[#00a896] flex items-center justify-center bg-teal-50/50">
+                        <i data-lucide="plus" class="w-5 h-5 stroke-[2.5]"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-900">
+                        إضافة معلومة جديدة
+                    </h2>
+                </div>
+                <p class="text-sm text-gray-400 mt-1">
+                    أضف معلومة جديدة إلى قاعدة معرفة AI لوكسير
+                </p>
+            </div>
+        </div>
+
+        <!-- Form Body -->
+        <div class="px-8 py-4 space-y-6 max-h-[calc(85vh-140px)] overflow-y-auto">
+            <!-- Title Input -->
+            <div>
+                <label class="block text-sm font-bold text-gray-800 mb-2">
+                    عنوان المعلومة <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                    <input type="text" id="modalTitleInput" maxlength="120" placeholder="اكتب عنوانًا مختصرًا وواضحًا للمعلومة" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 placeholder-gray-300 focus:outline-none focus:border-[#00a896] transition-colors" />
+                    <span id="titleCharCount" class="absolute left-3 bottom-3 text-xs text-gray-400 font-mono">
+                        0/120
+                    </span>
+                </div>
+            </div>
+
+            <!-- 3 Columns Row -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Category -->
+                <div>
+                    <label class="block text-sm font-bold text-gray-800 mb-2">
+                        التصنيف <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <select class="w-full bg-white border border-gray-200 rounded-xl pr-10 pl-4 py-3 text-sm text-gray-700 focus:outline-none focus:border-[#00a896] appearance-none transition-colors">
+                            <option value="">اختر التصنيف</option>
+                            <option value="سياسات">سياسات</option>
+                            <option value="مبيعات">مبيعات</option>
+                            <option value="شحن">شحن</option>
+                            <option value="منتجات">منتجات</option>
+                            <option value="عروض">عروض</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="absolute top-4 left-5 w-4 h-4 text-gray-400"></i>
+                        <i data-lucide="folder" class="w-4 h-4 absolute text-[#00a896] right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <!-- Country -->
+                <div>
+                    <label class="block text-sm font-bold text-gray-800 mb-2">
+                        الدولة <span class="text-gray-400 font-normal">(اختياري)</span>
+                    </label>
+                    <div class="relative">
+                        <select class="w-full bg-white border border-gray-200 rounded-xl pr-10 pl-4 py-3 text-sm text-gray-700 focus:outline-none focus:border-[#00a896] appearance-none transition-colors">
+                            <option value="">اختر الدولة</option>
+                            <option value="جميع الدول">جميع الدول</option>
+                            <option value="ليبيا">ليبيا</option>
+                            <option value="مصر">مصر</option>
+                            <option value="تونس">تونس</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="absolute top-4 left-5 w-4 h-4 text-gray-400"></i>
+                        <i data-lucide="globe" class="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#00a896]"></i>
+                    </div>
+                </div>
+
+                <!-- Scope / Customization -->
+                <div>
+                    <label class="block text-sm font-bold text-gray-800 mb-2">
+                        تخصيص المعلومة
+                    </label>
+                    <div class="relative">
+                        <select class="w-full bg-white border border-gray-200 rounded-xl pr-10 pl-4 py-3 text-sm text-gray-700 focus:outline-none focus:border-[#00a896] appearance-none transition-colors">
+                            <option value="عام (متاح لجميع الموظفين)">عام (متاح لجميع الموظفين)</option>
+                            <option value="خاص بالمدراء">خاص بالمدراء</option>
+                            <option value="فريق المبيعات فقط">فريق المبيعات فقط</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="absolute top-4 left-5 w-4 h-4 text-gray-400"></i>
+                        <i data-lucide="users" class="w-4 h-4 text-[#00a896] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Rich Text Editor -->
+            <div>
+                <label class="block text-sm font-bold text-gray-800 mb-2">
+                    محتوى المعلومة <span class="text-red-500">*</span>
+                </label>
+                <div class="border border-gray-200 rounded-2xl overflow-hidden focus-within:border-[#00a896] transition-colors">
+                    <!-- Editor Toolbar -->
+                    <div class="flex items-center gap-1.5 p-2.5 border-b border-gray-100 bg-gray-50/50 flex-wrap" dir="ltr">
+                        <button type="button" class="p-1.5 text-gray-600 hover:bg-gray-200 rounded-md transition-colors">
+                            <i data-lucide="bold" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" class="p-1.5 text-gray-600 hover:bg-gray-200 rounded-md transition-colors">
+                            <i data-lucide="italic" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" class="p-1.5 text-gray-600 hover:bg-gray-200 rounded-md transition-colors">
+                            <i data-lucide="underline" class="w-4 h-4"></i>
+                        </button>
+                        <div class="w-px h-4 bg-gray-200 mx-1"></div>
+                        <button type="button" class="p-1.5 text-gray-600 hover:bg-gray-200 rounded-md transition-colors">
+                            <i data-lucide="list" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" class="p-1.5 text-gray-600 hover:bg-gray-200 rounded-md transition-colors">
+                            <i data-lucide="list-ordered" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" class="p-1.5 text-gray-600 hover:bg-gray-200 rounded-md transition-colors">
+                            <i data-lucide="align-right" class="w-4 h-4"></i>
+                        </button>
+                        <div class="w-px h-4 bg-gray-200 mx-1"></div>
+                        <button type="button" class="p-1.5 text-gray-600 hover:bg-gray-200 rounded-md transition-colors">
+                            <i data-lucide="link-2" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" class="p-1.5 text-gray-600 hover:bg-gray-200 rounded-md transition-colors">
+                            <i data-lucide="image" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" class="p-1.5 text-gray-600 hover:bg-gray-200 rounded-md transition-colors">
+                            <i data-lucide="table" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" class="p-1.5 text-gray-600 hover:bg-gray-200 rounded-md transition-colors">
+                            <i data-lucide="video" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Text Area -->
+                    <div class="relative">
+                        <textarea id="modalContentInput" rows="5" maxlength="5000" placeholder="اكتب محتوى المعلومة بالتفصيل..." class="w-full p-4 text-sm text-gray-800 placeholder-gray-300 focus:outline-none resize-none"></textarea>
+                        <span id="contentCharCount" class="absolute left-3 bottom-3 text-xs text-gray-400 font-mono">
+                            0/5000
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section: Keywords & Upload File -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                <!-- Right Side: File Upload -->
+                <div>
+                    <label class="block text-sm font-bold text-gray-800 mb-2">
+                        إرفاق ملف أو صورة <span class="text-gray-400 font-normal">(اختياري)</span>
+                    </label>
+                    <label class="border-2 border-dashed border-gray-200 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer hover:border-[#00a896] hover:bg-teal-50/20 transition-all min-h-[110px] text-center">
+                        <i data-lucide="upload-cloud" class="w-7 h-7 text-gray-400 mb-1.5"></i>
+                        <span id="uploadFileName" class="text-xs font-bold text-gray-600 mb-1">
+                            اسحب الملف هنا أو اضغط للاختيار
+                        </span>
+                        <span class="text-[11px] text-gray-400 dir-ltr">
+                            الحد الأقصى 5MB • JPG, PNG, PDF, DOCX
+                        </span>
+                        <input type="file" id="modalFileInput" class="hidden" />
+                    </label>
+                </div>
+
+                <!-- Left Side: Keywords -->
+                <div>
+                    <label class="block text-sm font-bold text-gray-800 mb-2">
+                        الكلمات المفتاحية <span class="text-gray-400 font-normal">(اختياري)</span>
+                    </label>
+                    <input type="text" placeholder="أدخل كلمات مفتاحية مفصولة بفواصل" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 placeholder-gray-300 focus:outline-none focus:border-[#00a896] transition-colors" />
+                    <p class="text-xs text-gray-400 mt-2">
+                        مثال: شحن، توصيل، ليبيا، مدة، طلب
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="px-8 py-5 border-t border-gray-100 bg-white flex flex-col items-center justify-between gap-4">
+            <!-- Action Buttons -->
+            <div class="flex items-center flex-row-reverse gap-3 w-full">
+                <!-- Cancel -->
+                <button type="button" id="modalCancelBtn" class="flex-1 flex items-center justify-center gap-2 px-6 py-2.5 border border-gray-200 text-gray-700 font-medium text-sm rounded-xl hover:bg-gray-50 transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                    <span>إلغاء</span>
+                </button>
+
+                <!-- Test AI -->
+                <button type="button" class="flex-1 flex items-center justify-center gap-2 px-6 py-2.5 border border-[#00a896] text-[#00a896] font-medium text-sm rounded-xl hover:bg-teal-50/50 transition-colors">
+                    <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                    <span>اختبار AI</span>
+                </button>
+
+                <!-- Save and Publish -->
+                <button type="button" class="flex-1 flex items-center justify-center gap-2 px-7 py-2.5 bg-[#00a896] hover:bg-[#00897b] text-white font-medium text-sm rounded-xl transition-colors shadow-sm">
+                    <i data-lucide="send" class="w-4 h-4 rotate-180"></i>
+                    <span>حفظ ونشر</span>
+                </button>
+            </div>
+
+            <!-- Hint Notice -->
+            <div class="flex items-center gap-1.5 text-xs text-gray-400">
+                <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-gray-400"></i>
+                <span>
+                    سيتم حفظ ونشر المعلومة مباشرة لتصبح متاحة لـ AI والموظفين
+                </span>
+            </div>
+        </div>
+    </div>
+</div>

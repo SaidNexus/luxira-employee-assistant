@@ -1,0 +1,274 @@
+@model List<LuxiraEmployeeAssistant.Models.ViewModels.RolePermissionViewModel>
+@{
+    ViewData["Title"] = "ادارة صلاحيات المعرفة";
+    ViewData["Subtitle"] = "ادارة الصلاحيات والوصول الي مصادر المعرفة والحتوي";
+}
+
+<div class="w-full flex flex-col gap-5 p-4 sm:p-6 bg-[#f8fafc] text-slate-800 min-h-full" dir="rtl">
+    <!-- 1. TOP HEADER & NAVIGATION TABS -->
+    <div class="flex flex-col-reverse md:flex-row-reverse items-stretch md:items-center justify-between gap-4 border-b border-slate-200 pb-3">
+        <nav class="flex flex-row-reverse items-center gap-6 overflow-x-auto no-scrollbar" id="permissionTabs">
+            <button type="button" class="relative pb-3 text-sm font-bold whitespace-nowrap text-slate-500 hover:text-slate-800 transition-colors tab-btn">
+                سجل التغييرات
+            </button>
+            <button type="button" class="relative pb-3 text-sm font-bold whitespace-nowrap text-slate-500 hover:text-slate-800 transition-colors tab-btn">
+                سياسات الوصول
+            </button>
+            <button type="button" class="relative pb-3 text-sm font-bold whitespace-nowrap text-slate-500 hover:text-slate-800 transition-colors tab-btn">
+                مجموعات المستخدمين
+            </button>
+            <button type="button" class="relative pb-3 text-sm font-bold whitespace-nowrap text-[#00a896] transition-colors tab-btn active">
+                الأدوار والصلاحيات
+                <span class="absolute bottom-0 right-0 left-0 h-0.5 bg-[#00a896] rounded-t-full"></span>
+            </button>
+        </nav>
+
+        <button type="button" class="inline-flex items-center justify-center gap-2 bg-[#00a896] hover:bg-[#009383] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-[0.98]">
+            <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+            <span>إضافة دور جديد</span>
+        </button>
+    </div>
+
+    <!-- 2. FILTERS & SEARCH BAR -->
+    <div class="flex flex-col sm:flex-row-reverse items-center justify-between gap-3">
+        <div class="relative w-full sm:w-80">
+            <input type="text" id="rolesSearchInput" placeholder="بحث عن دور أو صلاحية..." class="w-full bg-white border border-slate-300 rounded-xl pr-9 pl-4 py-2.5 text-xs sm:text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#00a896] shadow-xs" />
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <div class="flex flex-row-reverse items-center gap-3 w-full sm:w-auto">
+            <div class="relative w-1/2 sm:w-40">
+                <select class="w-full appearance-none bg-white border border-slate-300 rounded-xl pr-9 pl-7 py-2.5 text-xs sm:text-sm font-medium text-slate-700 cursor-pointer focus:outline-none focus:border-[#00a896] shadow-xs">
+                    <option>كل الحالات</option>
+                    <option>نشط</option>
+                    <option>غير نشط</option>
+                </select>
+                <i data-lucide="filter" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+
+            <div class="relative w-1/2 sm:w-44">
+                <select class="w-full appearance-none bg-white border border-slate-300 rounded-xl pr-9 pl-7 py-2.5 text-xs sm:text-sm font-medium text-slate-700 cursor-pointer focus:outline-none focus:border-[#00a896] shadow-xs">
+                    <option>كل الأقسام</option>
+                    <option>إدارة النظام</option>
+                    <option>المحتوى والإعلام</option>
+                    <option>الدعم الفني</option>
+                </select>
+                <i data-lucide="building-2" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. PERMISSIONS TABLE CONTAINER -->
+    <div class="bg-white border border-slate-300 rounded-2xl shadow-xs overflow-hidden">
+        <div class="w-full overflow-x-auto scrollbar-thin">
+            <table class="w-full border-collapse min-w-[950px] text-right border-hidden">
+                <thead>
+                    <!-- Group Header Row -->
+                    <tr class="bg-slate-100 text-slate-700 text-xs font-bold">
+                        <th class="py-3 px-4 w-[28%] text-right border border-slate-300">
+                            الدور
+                        </th>
+                        <th class="py-3 px-3 w-[12%] text-center border border-slate-300">
+                            الأعضاء
+                        </th>
+
+                        <!-- Knowledge Resources Group Header -->
+                        <th colspan="5" class="py-2.5 px-3 text-center border border-slate-300 bg-slate-200/70 text-slate-800 font-extrabold text-xs">
+                            الوصول إلى مصادر المعرفة
+                        </th>
+
+                        <th class="py-3 px-3 w-[10%] text-center border border-slate-300">
+                            الحالة
+                        </th>
+                        <th class="py-3 px-3 w-[10%] text-center border border-slate-300">
+                            الإجراءات
+                        </th>
+                    </tr>
+
+                    <!-- Specific Sub-permissions Column Headers -->
+                    <tr class="bg-slate-50 text-slate-600 text-xs font-bold">
+                        <th class="py-2.5 px-4 border border-slate-300"></th>
+                        <th class="py-2.5 px-3 border border-slate-300"></th>
+
+                        <!-- 5 Knowledge Permissions -->
+                        <th class="py-2.5 px-2 text-center border border-slate-300">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <i data-lucide="eye" class="w-4 h-4 text-slate-500"></i>
+                                <span>عرض</span>
+                            </div>
+                        </th>
+                        <th class="py-2.5 px-2 text-center border border-slate-300">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <i data-lucide="plus-circle" class="w-4 h-4 text-slate-500"></i>
+                                <span>إضافة</span>
+                            </div>
+                        </th>
+                        <th class="py-2.5 px-2 text-center border border-slate-300">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <i data-lucide="pencil" class="w-4 h-4 text-slate-500"></i>
+                                <span>تعديل</span>
+                            </div>
+                        </th>
+                        <th class="py-2.5 px-2 text-center border border-slate-300">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <i data-lucide="trash-2" class="w-4 h-4 text-slate-500"></i>
+                                <span>حذف</span>
+                            </div>
+                        </th>
+                        <th class="py-2.5 px-2 text-center border border-slate-300">
+                            <span>نشر</span>
+                        </th>
+
+                        <th class="py-2.5 px-3 border border-slate-300"></th>
+                        <th class="py-2.5 px-3 border border-slate-300"></th>
+                    </tr>
+                </thead>
+
+                <!-- Table Body -->
+                <tbody class="text-xs sm:text-sm" id="rolesTableBody">
+                    @foreach (var role in Model)
+                    {
+                        <tr class="hover:bg-slate-50/80 transition-colors role-row">
+                            <!-- Role Title & Description -->
+                            <td class="py-3.5 px-4 align-middle border border-slate-300">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border @role.IconBg">
+                                        <i data-lucide="@role.Icon" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="flex flex-col gap-0.5">
+                                        <span class="font-bold text-slate-900 text-sm role-title">
+                                            @role.Title
+                                        </span>
+                                        <span class="text-xs text-slate-500 font-normal leading-normal">
+                                            @role.Description
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <!-- Members Count -->
+                            <td class="py-3.5 px-3 text-center align-middle whitespace-nowrap border border-slate-300">
+                                <div class="inline-flex items-center justify-center gap-1.5 text-slate-800 font-bold text-xs sm:text-sm">
+                                    <i data-lucide="users" class="w-4 h-4 text-slate-500"></i>
+                                    <span>@role.MembersCount</span>
+                                    <span class="text-slate-400 text-xs font-normal">
+                                        أعضاء
+                                    </span>
+                                </div>
+                            </td>
+
+                            <!-- Permission Columns -->
+                            <td class="py-3.5 px-2 text-center align-middle border border-slate-300">
+                                @await Html.PartialAsync("_PermissionIndicator", role.ViewPermission)
+                            </td>
+                            <td class="py-3.5 px-2 text-center align-middle border border-slate-300">
+                                @await Html.PartialAsync("_PermissionIndicator", role.AddPermission)
+                            </td>
+                            <td class="py-3.5 px-2 text-center align-middle border border-slate-300">
+                                @await Html.PartialAsync("_PermissionIndicator", role.EditPermission)
+                            </td>
+                            <td class="py-3.5 px-2 text-center align-middle border border-slate-300">
+                                @await Html.PartialAsync("_PermissionIndicator", role.DeletePermission)
+                            </td>
+                            <td class="py-3.5 px-2 text-center align-middle border border-slate-300">
+                                @await Html.PartialAsync("_PermissionIndicator", role.PublishPermission)
+                            </td>
+
+                            <!-- Status Badge -->
+                            <td class="py-3.5 px-3 text-center align-middle whitespace-nowrap border border-slate-300">
+                                @if (role.Status == "active")
+                                {
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                        نشط
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                                        غير نشط
+                                    </span>
+                                }
+                            </td>
+
+                            <!-- Action Buttons -->
+                            <td class="py-3.5 px-3 text-center align-middle whitespace-nowrap border border-slate-300">
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <button type="button" title="تعديل الدور" class="p-1.5 text-slate-600 hover:text-[#00a896] hover:bg-teal-50 border border-slate-300 rounded-lg transition-colors">
+                                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                                    </button>
+                                    <button type="button" title="خيارات إضافية" class="p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 border border-slate-300 rounded-lg transition-colors">
+                                        <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 4. HIGH-VISIBILITY PAGINATION FOOTER -->
+        <div class="p-3.5 border-t-2 border-slate-300 flex flex-col sm:flex-row-reverse items-center justify-between gap-4 text-xs text-slate-600 bg-slate-50/90 font-medium">
+            <div class="font-bold text-slate-700 text-center sm:text-right">
+                عرض 1 - 7 من 7 أدوار
+            </div>
+
+            <div class="flex items-center gap-2" dir="rtl">
+                <button type="button" disabled class="p-2 border border-slate-300 rounded-lg bg-white text-slate-400 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-100 transition-colors">
+                    <i data-lucide="chevrons-right" class="w-4 h-4"></i>
+                </button>
+
+                <div class="flex items-center gap-1">
+                    <button type="button" class="w-8 h-8 rounded-lg text-xs font-bold bg-[#00a896] text-white flex items-center justify-center shadow-xs">
+                        1
+                    </button>
+                </div>
+
+                <button type="button" disabled class="p-2 border border-slate-300 rounded-lg bg-white text-slate-400 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-100 transition-colors">
+                    <i data-lucide="chevrons-left" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div class="relative">
+                    <select class="appearance-none bg-white border border-slate-300 rounded-xl pr-3 pl-7 py-1.5 text-xs font-bold text-slate-700 cursor-pointer focus:outline-none focus:border-[#00a896] shadow-xs">
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500 absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('rolesSearchInput')?.addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase().trim();
+            document.querySelectorAll('.role-row').forEach(row => {
+                const text = row.querySelector('.role-title')?.textContent.toLowerCase() || '';
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        });
+
+        // Tab switching visual effect
+        document.querySelectorAll('#permissionTabs .tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('#permissionTabs .tab-btn').forEach(b => {
+                    b.classList.remove('text-[#00a896]', 'active');
+                    b.classList.add('text-slate-500');
+                    b.querySelector('span')?.remove();
+                });
+                this.classList.remove('text-slate-500');
+                this.classList.add('text-[#00a896]', 'active');
+                this.insertAdjacentHTML('beforeend', '<span class="absolute bottom-0 right-0 left-0 h-0.5 bg-[#00a896] rounded-t-full"></span>');
+            });
+        });
+    </script>
+}

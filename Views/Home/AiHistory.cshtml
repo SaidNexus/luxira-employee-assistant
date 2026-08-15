@@ -1,0 +1,232 @@
+@model List<LuxiraEmployeeAssistant.Models.ViewModels.UsageHistoryViewModel>
+@{
+    ViewData["Title"] = "سجل استخدام AI";
+    ViewData["Subtitle"] = "ستعراض وتحليل جميع استخدامات مساعد الذكاء الاصطناعي";
+    var stats = ViewBag.Stats as List<LuxiraEmployeeAssistant.Models.ViewModels.UsageStatViewModel> ?? new();
+}
+
+<div class="w-full h-full flex flex-col flex-1 gap-4" dir="rtl">
+    <!-- 1. TOP FILTER BAR -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <button type="button" class="flex items-center justify-center gap-2 bg-white border border-gray-200/80 hover:bg-gray-50 text-gray-700 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium transition-colors shadow-xs">
+            <i data-lucide="download" class="w-4 h-4 text-[#00a896]"></i>
+            <span>تصدير التقرير</span>
+        </button>
+
+        <div class="relative">
+            <select class="w-full appearance-none bg-white border border-gray-200/80 rounded-xl pr-9 pl-8 py-2.5 text-xs sm:text-sm font-medium text-gray-700 cursor-pointer focus:outline-none focus:border-[#00a896] shadow-xs">
+                <option>كل المتاجر</option>
+                <option>لوكسيرا ليبيا</option>
+                <option>لوكسيرا العراق</option>
+                <option>لوكسيرا تركيا</option>
+            </select>
+            <i data-lucide="store" class="w-4 h-4 text-[#00a896] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <div class="relative">
+            <select class="w-full appearance-none bg-white border border-gray-200/80 rounded-xl pr-9 pl-8 py-2.5 text-xs sm:text-sm font-medium text-gray-700 cursor-pointer focus:outline-none focus:border-[#00a896] shadow-xs">
+                <option>كل الموظفين</option>
+                <option>محمد أحمد</option>
+                <option>أحمد الشاعر</option>
+                <option>أسماء علي</option>
+                <option>سارة محمد</option>
+                <option>خالد منصور</option>
+                <option>نورا حسين</option>
+                <option>وليد علي</option>
+                <option>مريم خالد</option>
+            </select>
+            <i data-lucide="user" class="w-4 h-4 text-[#00a896] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <div class="relative">
+            <select class="w-full appearance-none bg-white border border-gray-200/80 rounded-xl pr-9 pl-8 py-2.5 text-xs sm:text-sm font-medium text-gray-700 cursor-pointer focus:outline-none focus:border-[#00a896] shadow-xs">
+                <option>كل الدول</option>
+                <option>ليبيا</option>
+                <option>العراق</option>
+                <option>تركيا</option>
+            </select>
+            <i data-lucide="globe" class="w-4 h-4 text-[#00a896] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <div class="relative col-span-2 sm:col-span-1">
+            <input type="text" readonly value="20/05/2024 - 27/05/2024" class="w-full bg-white border border-gray-200/80 rounded-xl pr-10 pl-4 py-2.5 text-xs sm:text-sm text-gray-700 font-medium text-center cursor-pointer focus:outline-none focus:border-[#00a896] shadow-xs" />
+            <i data-lucide="calendar" class="w-4 h-4 text-[#00a896] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+    </div>
+
+    <!-- 2. STATISTICS CARDS -->
+    <div class="flex flex-row-reverse w-full gap-3">
+        @foreach (var card in stats)
+        {
+            <div class="bg-white rounded-2xl border border-gray-100 p-4 flex items-center justify-between shadow-xs flex-1">
+                <div class="w-17 h-17 rounded-full flex items-center justify-center @card.IconWrapper">
+                    <i data-lucide="@card.Icon" class="w-10 h-10"></i>
+                </div>
+                <div class="space-y-1">
+                    <span class="text-xs font-semibold text-gray-500 block">
+                        @card.Title
+                    </span>
+                    <span class="text-2xl font-black text-gray-900 block">
+                        @card.Value
+                    </span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-xs text-emerald-600 font-bold block">
+                            @card.Change
+                        </span>
+                        <span class="text-[11px] text-gray-400 font-normal">
+                            عن الفترة السابقة
+                        </span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- 3. MAIN TABLE CONTAINER - FLEX GROWS TO FULL HEIGHT -->
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-xs flex-1 flex flex-col min-h-0 overflow-hidden">
+        <!-- Table Title Header -->
+        <div class="p-4 border-b border-gray-100">
+            <h2 class="text-base font-bold text-gray-900">سجل الاستخدام</h2>
+        </div>
+
+        <!-- Table Body - Flex 1 & overflow-y-auto -->
+        <div class="w-full flex-1 overflow-auto">
+            <table class="w-full text-right border-collapse min-w-[1000px] h-full">
+                <thead>
+                    <tr class="border-b border-gray-100 text-gray-500 text-xs font-bold bg-gray-50/40 sticky top-0 bg-white z-10">
+                        <th class="py-4 px-4 text-right">التاريخ والوقت</th>
+                        <th class="py-4 px-4 text-right">الموظف</th>
+                        <th class="py-4 px-4 text-center">الدولة</th>
+                        <th class="py-4 px-4 text-center">المتجر</th>
+                        <th class="py-4 px-4 text-center">نوع الطلب</th>
+                        <th class="py-4 px-4 text-center">عدد الأسئلة</th>
+                        <th class="py-4 px-4 text-center">الدقة</th>
+                        <th class="py-4 px-4 text-center">وقت الاستجابة</th>
+                        <th class="py-4 px-4 text-center">التقييم</th>
+                        <th class="py-4 px-4 text-center">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 text-xs sm:text-sm">
+                    @foreach (var row in Model)
+                    {
+                        <tr class="hover:bg-gray-50/50 transition-colors text-gray-800">
+                            <td class="py-4 px-4 whitespace-nowrap text-xs text-gray-600 font-medium dir-ltr text-right">
+                                @row.DateTime
+                            </td>
+                            <td class="py-4 px-4 whitespace-nowrap">
+                                <div class="flex items-center gap-2.5">
+                                    <img src="@row.EmployeeAvatar" alt="@row.EmployeeName" class="w-8 h-8 rounded-full object-cover border border-gray-100" />
+                                    <span class="text-xs sm:text-sm font-semibold text-gray-800">
+                                        @row.EmployeeName
+                                    </span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 text-center whitespace-nowrap">
+                                <div class="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm text-gray-700 font-medium">
+                                    <span>@row.Flag</span>
+                                    <span>@row.Country</span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 text-center whitespace-nowrap text-xs sm:text-sm font-medium text-gray-600">
+                                @row.Store
+                            </td>
+                            <td class="py-4 px-4 text-center whitespace-nowrap">
+                                <span class="inline-block px-3 py-1.5 text-xs font-semibold rounded-lg border @row.RequestTypeStyle">
+                                    @row.RequestType
+                                </span>
+                            </td>
+                            <td class="py-4 px-4 text-center whitespace-nowrap text-xs sm:text-sm font-semibold text-gray-700">
+                                @row.QuestionCount
+                            </td>
+                            <td class="py-4 px-4 text-center whitespace-nowrap">
+                                <div class="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-gray-800">
+                                    <span>@row.Accuracy</span>
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 text-center whitespace-nowrap text-xs sm:text-sm font-medium text-gray-600">
+                                @row.ResponseTime
+                            </td>
+                            <td class="py-4 px-4 text-center whitespace-nowrap">
+                                <div class="flex items-center justify-center gap-0.5" dir="ltr">
+                                    @for (int s = 1; s <= 5; s++)
+                                    {
+                                        if (s <= row.Rating)
+                                        {
+                                            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                                        }
+                                        else
+                                        {
+                                            <i data-lucide="star" class="w-4 h-4 text-gray-200 fill-gray-200"></i>
+                                        }
+                                    }
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 text-center whitespace-nowrap">
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <button type="button" title="التقارير / التحليلات" class="p-2 text-teal-600 hover:text-teal-700 hover:bg-teal-50 border border-gray-200 rounded-xl transition-colors">
+                                        <i data-lucide="trending-up" class="w-4 h-4"></i>
+                                    </button>
+                                    <button type="button" title="خيارات إضافية" class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 border border-gray-200 rounded-xl transition-colors">
+                                        <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 4. FOOTER & PAGINATION -->
+        <div class="relative mt-auto p-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 bg-white">
+            <div class="font-medium text-gray-600">
+                عرض 1 - 10 من 2,458 سجل
+            </div>
+
+            <div class="absolute left-1/2 -translate-x-1/2 flex items-center gap-1" dir="rtl">
+                <button type="button" class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg disabled:opacity-30 transition-colors">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+
+                <button type="button" class="w-8 h-8 rounded-lg text-xs font-semibold transition-colors bg-[#00a896] text-white shadow-xs">
+                    1
+                </button>
+                <button type="button" class="w-8 h-8 rounded-lg text-xs font-semibold transition-colors text-gray-600 hover:bg-gray-100">
+                    2
+                </button>
+                <button type="button" class="w-8 h-8 rounded-lg text-xs font-semibold transition-colors text-gray-600 hover:bg-gray-100">
+                    3
+                </button>
+                <button type="button" class="w-8 h-8 rounded-lg text-xs font-semibold transition-colors text-gray-600 hover:bg-gray-100">
+                    4
+                </button>
+                <button type="button" class="w-8 h-8 rounded-lg text-xs font-semibold transition-colors text-gray-600 hover:bg-gray-100">
+                    5
+                </button>
+
+                <span class="px-1 text-gray-400 font-bold text-xs">...</span>
+
+                <button type="button" class="w-8 h-8 rounded-lg text-xs font-semibold transition-colors text-gray-600 hover:bg-gray-100">
+                    308
+                </button>
+
+                <button type="button" class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg disabled:opacity-30 transition-colors">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="relative">
+                <select class="appearance-none bg-white border border-gray-200/80 rounded-xl pr-3 pl-7 py-1.5 text-xs font-medium text-gray-700 cursor-pointer focus:outline-none focus:border-[#00a896]">
+                    <option value="8">عرض 8</option>
+                    <option value="10">عرض 10</option>
+                    <option value="20">عرض 20</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+        </div>
+    </div>
+</div>

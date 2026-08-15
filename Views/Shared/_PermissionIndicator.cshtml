@@ -1,0 +1,20 @@
+@model string
+
+@if (Model == "allow")
+{
+    <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-xs">
+        <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+    </div>
+}
+else if (Model == "partial")
+{
+    <div class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center mx-auto shadow-xs">
+        <i data-lucide="minus" class="w-4 h-4 stroke-[3]"></i>
+    </div>
+}
+else
+{
+    <div class="w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center mx-auto shadow-xs">
+        <i data-lucide="x" class="w-4 h-4 stroke-[3]"></i>
+    </div>
+}

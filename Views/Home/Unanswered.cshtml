@@ -1,0 +1,294 @@
+@model List<LuxiraEmployeeAssistant.Models.ViewModels.UnansweredQuestionViewModel>
+@{
+    ViewData["Title"] = "الأسئلة غير المجابة";
+}
+
+<div class="w-full flex flex-col flex-1 gap-5" dir="rtl">
+    <!-- 1. TOP SEARCH & REPORT EXPORT -->
+    <div class="flex flex-col sm:flex-row-reverse mt-2 items-center justify-between gap-3">
+        <div class="relative w-full">
+            <input type="text" id="unansweredSearchInput" placeholder="ابحث في الأسئلة غير المجابة..." class="w-full bg-white border border-gray-200/80 rounded-xl pr-10 pl-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#00a896] transition-colors shadow-xs" />
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+        </div>
+
+        <button type="button" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-white border border-gray-200/80 hover:bg-gray-50 text-gray-800 px-4 py-2.5 rounded font-medium text-sm transition-colors shadow-xs">
+            <i data-lucide="download" class="w-4 h-4 text-[#00a896]"></i>
+            <span class="text-nowrap">تصدير التقرير</span>
+        </button>
+    </div>
+
+    <!-- 2. FILTERS ROW -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+        <!-- Category Filter -->
+        <div class="relative">
+            <select class="w-full appearance-none bg-white border border-gray-200/80 rounded-xl pr-9 pl-8 py-2.5 text-xs sm:text-sm font-medium text-gray-700 cursor-pointer focus:outline-none focus:border-[#00a896] shadow-xs">
+                <option>كل الفئات</option>
+                <option>الشحن والتوصيل</option>
+                <option>الاستبدال والاسترجاع</option>
+                <option>الضمان</option>
+                <option>المنتجات</option>
+                <option>العروض والخصومات</option>
+                <option>طرق الدفع</option>
+            </select>
+            <i data-lucide="folder" class="w-4 h-4 text-[#00a896] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <!-- Country Filter -->
+        <div class="relative">
+            <select class="w-full appearance-none bg-white border border-gray-200/80 rounded-xl pr-9 pl-8 py-2.5 text-xs sm:text-sm font-medium text-gray-700 cursor-pointer focus:outline-none focus:border-[#00a896] shadow-xs">
+                <option>كل الدول</option>
+                <option>ليبيا</option>
+                <option>العراق</option>
+                <option>تركيا</option>
+            </select>
+            <i data-lucide="globe" class="w-4 h-4 text-[#00a896] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <!-- Time Period Filter 1 -->
+        <div class="relative">
+            <select class="w-full appearance-none bg-white border border-gray-200/80 rounded-xl pr-9 pl-8 py-2.5 text-xs sm:text-sm font-medium text-gray-700 cursor-pointer focus:outline-none focus:border-[#00a896] shadow-xs">
+                <option>الفترة الزمنية</option>
+                <option>اليوم</option>
+                <option>آخر 7 أيام</option>
+                <option>آخر 30 يوم</option>
+            </select>
+            <i data-lucide="clock" class="w-4 h-4 text-[#00a896] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <!-- Store Filter -->
+        <div class="relative">
+            <select class="w-full appearance-none bg-white border border-gray-200/80 rounded-xl pr-9 pl-8 py-2.5 text-xs sm:text-sm font-medium text-gray-700 cursor-pointer focus:outline-none focus:border-[#00a896] shadow-xs">
+                <option>كل المتاجر</option>
+                <option>لوكسيرا ليبيا</option>
+                <option>لوكسيرا العراق</option>
+                <option>لوكسيرا تركيا</option>
+            </select>
+            <i data-lucide="store" class="w-4 h-4 text-[#00a896] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <!-- Time Period Filter 2 -->
+        <div class="relative col-span-2 sm:col-span-1">
+            <select class="w-full appearance-none bg-white border border-gray-200/80 rounded-xl pr-9 pl-8 py-2.5 text-xs sm:text-sm font-medium text-gray-700 cursor-pointer focus:outline-none focus:border-[#00a896] shadow-xs">
+                <option>الفترة الزمنية</option>
+                <option>هذا الأسبوع</option>
+                <option>هذا الشهر</option>
+            </select>
+            <i data-lucide="filter" class="w-4 h-4 text-[#00a896] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+    </div>
+
+    <!-- 3. STATISTICS SUMMARY CARDS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Total Questions -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 flex items-center justify-between shadow-xs">
+            <div class="space-y-1">
+                <span class="text-sm font-bold text-gray-600 block">إجمالي الأسئلة</span>
+                <span class="text-2xl font-black text-gray-900 block">263</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-teal-50 flex items-center justify-center text-[#00a896]">
+                <i data-lucide="help-circle" class="w-6 h-6"></i>
+            </div>
+        </div>
+
+        <!-- Low Priority -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 flex items-center justify-between shadow-xs">
+            <div class="space-y-1">
+                <span class="text-sm font-bold text-gray-600 block">منخفضة الأولوية</span>
+                <span class="text-2xl font-black text-gray-900 block">89</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 flex items-center justify-center text-sky-500">
+                <i data-lucide="arrow-down-circle" class="w-6 h-6"></i>
+            </div>
+        </div>
+
+        <!-- Medium Priority -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 flex items-center justify-between shadow-xs">
+            <div class="space-y-1">
+                <span class="text-sm font-bold text-gray-600 block">متوسطة الأولوية</span>
+                <span class="text-2xl font-black text-gray-900 block">126</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-500">
+                <i data-lucide="clock" class="w-6 h-6"></i>
+            </div>
+        </div>
+
+        <!-- High Priority -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 flex items-center justify-between shadow-xs">
+            <div class="space-y-1">
+                <span class="text-sm font-bold text-gray-600 block">عالية الأولوية</span>
+                <span class="text-2xl font-black text-gray-900 block">48</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 flex items-center justify-center text-rose-500">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. MAIN TABLE CONTAINER -->
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-xs flex-1 flex flex-col overflow-hidden">
+        <div class="w-full overflow-x-auto">
+            <table class="w-full text-right border-collapse min-w-[900px]">
+                <thead>
+                    <tr class="border-b border-gray-100 text-gray-700 text-xs sm:text-sm font-bold bg-gray-50/50">
+                        <th class="py-4 px-5">السؤال</th>
+                        <th class="py-4 px-4 text-center">المتجر</th>
+                        <th class="py-4 px-4 text-center">الدولة</th>
+                        <th class="py-4 px-4 text-center">الفئة</th>
+                        <th class="py-4 px-4 text-center">تاريخ السؤال</th>
+                        <th class="py-4 px-4 text-center">عدد المحاولات</th>
+                        <th class="py-4 px-4 text-center">الأولوية</th>
+                        <th class="py-4 px-4 text-center">الحالة</th>
+                        <th class="py-4 px-4 text-center">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 text-xs sm:text-sm" id="unansweredTableBody">
+                    @foreach (var row in Model)
+                    {
+                        var priorityBadgeClass = row.Priority switch
+                        {
+                            "عالية" => "bg-red-50 text-red-600 border border-red-100",
+                            "متوسطة" => "bg-amber-50 text-amber-600 border border-amber-100",
+                            "منخفضة" => "bg-teal-50 text-teal-600 border border-teal-100",
+                            _ => "bg-gray-50 text-gray-600 border border-gray-100"
+                        };
+
+                        <tr class="hover:bg-gray-50/50 transition-colors text-gray-800 unanswered-row">
+                            <!-- Question -->
+                            <td class="py-4 px-5">
+                                <div class="flex items-center gap-2.5 font-semibold text-gray-900 max-w-md">
+                                    <i data-lucide="message-square" class="w-4 h-4 text-[#00a896] flex-shrink-0"></i>
+                                    <span class="question-text">@row.Question</span>
+                                </div>
+                            </td>
+
+                            <!-- Store -->
+                            <td class="py-4 px-4 text-center font-medium text-gray-600 whitespace-nowrap">
+                                @row.Store
+                            </td>
+
+                            <!-- Country -->
+                            <td class="py-4 px-4 text-center whitespace-nowrap">
+                                <div class="inline-flex items-center justify-center gap-1.5 text-xs text-gray-600 font-medium">
+                                    <span>@row.Flag</span>
+                                    <span>@row.Country</span>
+                                </div>
+                            </td>
+
+                            <!-- Category -->
+                            <td class="py-4 px-4 text-center whitespace-nowrap">
+                                <span class="inline-block bg-teal-50/60 text-[#00a896] text-xs font-semibold px-3 py-1 rounded-lg">
+                                    @row.Category
+                                </span>
+                            </td>
+
+                            <!-- Date & Time -->
+                            <td class="py-4 px-4 text-center whitespace-nowrap">
+                                <div class="text-xs text-gray-700 font-medium">
+                                    <div>@row.Date</div>
+                                    <div class="text-[11px] text-gray-400 mt-0.5">
+                                        @row.Time
+                                    </div>
+                                </div>
+                            </td>
+
+                            <!-- Attempts -->
+                            <td class="py-4 px-4 text-center font-bold text-gray-800 whitespace-nowrap">
+                                @row.Attempts
+                            </td>
+
+                            <!-- Priority Badge -->
+                            <td class="py-4 px-4 text-center whitespace-nowrap">
+                                <span class="inline-block text-xs font-bold px-3 py-1 rounded-lg @priorityBadgeClass">
+                                    @row.Priority
+                                </span>
+                            </td>
+
+                            <!-- Status Badge -->
+                            <td class="py-4 px-4 text-center whitespace-nowrap">
+                                <span class="inline-block bg-rose-50 text-rose-500 border border-rose-100 text-xs font-bold px-3 py-1 rounded-lg">
+                                    @row.Status
+                                </span>
+                            </td>
+
+                            <!-- Action Button -->
+                            <td class="py-4 px-4 text-center whitespace-nowrap">
+                                <button type="button" class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors" title="خيارات">
+                                    <i data-lucide="more-horizontal" class="w-5 h-5"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 5. FOOTER & PAGINATION -->
+        <div class="relative mt-auto p-4 border-t border-gray-100 flex items-center justify-between text-xs sm:text-sm text-gray-500">
+            <!-- Result Count - Left -->
+            <div class="font-medium text-gray-600">
+                عرض 1 - 10 من 263 نتيجة
+            </div>
+
+            <!-- Pagination - Exactly Centered -->
+            <div class="absolute left-1/2 -translate-x-1/2 flex items-center gap-1" dir="ltr">
+                <button type="button" class="p-1.5 text-gray-500 hover:bg-gray-100 rounded-lg disabled:opacity-30 transition-colors">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+
+                <button type="button" class="w-8 h-8 rounded-lg text-xs font-bold transition-colors bg-[#00a896] text-white shadow-xs">
+                    1
+                </button>
+
+                <button type="button" class="w-8 h-8 rounded-lg text-xs font-bold transition-colors text-gray-700 hover:bg-gray-100">
+                    2
+                </button>
+                <button type="button" class="w-8 h-8 rounded-lg text-xs font-bold transition-colors text-gray-700 hover:bg-gray-100">
+                    3
+                </button>
+                <button type="button" class="w-8 h-8 rounded-lg text-xs font-bold transition-colors text-gray-700 hover:bg-gray-100">
+                    4
+                </button>
+                <button type="button" class="w-8 h-8 rounded-lg text-xs font-bold transition-colors text-gray-700 hover:bg-gray-100">
+                    5
+                </button>
+
+                <span class="px-1 text-gray-400 font-bold text-xs">...</span>
+
+                <button type="button" class="w-8 h-8 rounded-lg text-xs font-bold transition-colors text-gray-700 hover:bg-gray-100">
+                    27
+                </button>
+
+                <button type="button" class="p-1.5 text-gray-500 hover:bg-gray-100 rounded-lg disabled:opacity-30 transition-colors">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Page Size - Right -->
+            <div class="relative">
+                <select class="appearance-none bg-white border border-gray-200/80 rounded-xl pr-4 pl-8 py-1.5 text-xs font-medium text-gray-700 cursor-pointer focus:outline-none focus:border-[#00a896]">
+                    <option value="10">لكل صفحة</option>
+                    <option value="20">20 لكل صفحة</option>
+                    <option value="50">50 لكل صفحة</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('unansweredSearchInput')?.addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase().trim();
+            document.querySelectorAll('.unanswered-row').forEach(row => {
+                const text = row.querySelector('.question-text')?.textContent.toLowerCase() || '';
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        });
+    </script>
+}
